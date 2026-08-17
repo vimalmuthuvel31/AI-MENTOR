@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeMentor AI — Your Personal AI Coding Mentor</title>
+
+<style>
+:root{
+    --bg:#060b18;
+    --panel:#0d1426;
+    --panel2:#111a30;
+    --border:#24304a;
+    --text:#f5f7ff;
+    --muted:#9ba8c2;
+    --blue:#5b8cff;
+    --cyan:#37d9ff;
+    --green:#32d583;
+    --red:#ff5d73;
+    --yellow:#ffc857;
+    --purple:#9b7bff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Inter,Segoe UI,Arial,sans-serif;
+    background:
+        radial-gradient(circle at 20% 10%,rgba(91,140,255,.15),transparent 30%),
+        radial-gradient(circle at 80% 20%,rgba(55,217,255,.08),transparent 25%),
+        var(--bg);
+    color:var(--text);
+    line-height:1.6;
+}
+
+button,
+input,
+textarea,
+select{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:72px;
+    z-index:1000;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 5%;
+    background:rgba(6,11,24,.82);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--border);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:22px;
+    font-weight:800;
+}
+
+.logo-icon{
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,var(--blue),var(--cyan));
+    color:white;
+    box-shadow:0 0 25px rgba(91,140,255,.35);
+}
+
+.logo span{
+    color:var(--cyan);
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:28px;
+}
+
+.nav-links a{
+    color:var(--muted);
+    font-size:14px;
+    transition:.25s;
+}
+
+.nav-links a:hover{
+    color:white;
+}
+
+.nav-btn{
+    border:0;
+    padding:10px 18px;
+    border-radius:10px;
+    color:white;
+    font-weight:700;
+    background:linear-gradient(135deg,var(--blue),#7a65ff);
+}
+
+.menu{
+    display:none;
+    font-size:25px;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:100vh;
+    padding:150px 6% 80px;
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    gap:60px;
+    align-items:center;
+}
+
+.badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 14px;
+    border-radius:30px;
+    background:rgba(91,140,255,.1);
+    border:1px solid rgba(91,140,255,.3);
+    color:#9eb7ff;
+    font-size:13px;
+    margin-bottom:24px;
+}
+
+.hero h1{
+    font-size:clamp(42px,6vw,76px);
+    line-height:1.03;
+    letter-spacing:-3px;
+    margin-bottom:25px;
+}
+
+.gradient{
+    background:linear-gradient(90deg,var(--blue),var(--cyan),#b794ff);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero p{
+    color:var(--muted);
+    font-size:18px;
+    max-width:650px;
+    margin-bottom:32px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+.primary-btn,
+.secondary-btn{
+    padding:14px 24px;
+    border-radius:12px;
+    font-weight:700;
+    border:0;
+    transition:.25s;
+}
+
+.primary-btn{
+    color:white;
+    background:linear-gradient(135deg,var(--blue),#735cff);
+    box-shadow:0 12px 30px rgba(91,140,255,.25);
+}
+
+.secondary-btn{
+    color:white;
+    background:rgba(255,255,255,.04);
+    border:1px solid var(--border);
+}
+
+.primary-btn:hover,
+.secondary-btn:hover{
+    transform:translateY(-3px);
+}
+
+/* ================= CODE WINDOW ================= */
+
+.code-window{
+    border:1px solid var(--border);
+    border-radius:20px;
+    overflow:hidden;
+    background:#080e1d;
+    box-shadow:0 30px 80px rgba(0,0,0,.35);
+    transform:rotate(1deg);
+}
+
+.window-top{
+    height:48px;
+    padding:0 16px;
+    display:flex;
+    align-items:center;
+    gap:7px;
+    border-bottom:1px solid var(--border);
+}
+
+.dot{
+    width:11px;
+    height:11px;
+    border-radius:50%;
+    background:#33405b;
+}
+
+.window-title{
+    margin-left:auto;
+    margin-right:auto;
+    color:#68758f;
+    font-size:12px;
+}
+
+.code{
+    padding:25px;
+    font-family:"Courier New",monospace;
+    font-size:14px;
+    line-height:1.9;
+    color:#dce6ff;
+    min-height:350px;
+}
+
+.keyword{color:#c792ea}
+.function{color:#82aaff}
+.string{color:#c3e88d}
+.comment{color:#5c6b85}
+.number{color:#f78c6c}
+.variable{color:#89ddff}
+
+/* ================= SECTIONS ================= */
+
+section{
+    padding:100px 6%;
+}
+
+.section-heading{
+    text-align:center;
+    max-width:700px;
+    margin:0 auto 55px;
+}
+
+.section-heading h2{
+    font-size:44px;
+    margin-bottom:12px;
+}
+
+.section-heading p{
+    color:var(--muted);
+}
+
+/* ================= FEATURES ================= */
+
+.features-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.feature{
+    background:rgba(13,20,38,.75);
+    border:1px solid var(--border);
+    padding:28px;
+    border-radius:18px;
+    transition:.3s;
+}
+
+.feature:hover{
+    transform:translateY(-7px);
+    border-color:var(--blue);
+    box-shadow:0 20px 45px rgba(0,0,0,.2);
+}
+
+.feature-icon{
+    width:52px;
+    height:52px;
+    display:grid;
+    place-items:center;
+    border-radius:14px;
+    font-size:25px;
+    background:rgba(91,140,255,.12);
+    margin-bottom:20px;
+}
+
+.feature h3{
+    margin-bottom:10px;
+}
+
+.feature p{
+    color:var(--muted);
+    font-size:14px;
+}
+
+/* ================= AI MENTOR ================= */
+
+.mentor-section{
+    background:rgba(255,255,255,.015);
+}
+
+.mentor{
+    max-width:1150px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1.5fr;
+    min-height:550px;
+    border:1px solid var(--border);
+    border-radius:22px;
+    overflow:hidden;
+    background:var(--panel);
+}
+
+.mentor-sidebar{
+    padding:28px;
+    border-right:1px solid var(--border);
+    background:#0a1122;
+}
+
+.mentor-avatar{
+    width:70px;
+    height:70px;
+    border-radius:20px;
+    display:grid;
+    place-items:center;
+    font-size:32px;
+    background:linear-gradient(135deg,var(--blue),var(--cyan));
+    margin-bottom:18px;
+}
+
+.online{
+    color:var(--green);
+    font-size:13px;
+}
+
+.mentor-sidebar h3{
+    margin:8px 0;
+}
+
+.mentor-sidebar p{
+    color:var(--muted);
+    font-size:13px;
+}
+
+.mentor-tools{
+    margin-top:30px;
+    display:grid;
+    gap:10px;
+}
+
+.tool{
+    padding:12px;
+    border-radius:10px;
+    background:rgba(255,255,255,.035);
+    color:#bdc8dc;
+    font-size:13px;
+}
+
+.chat{
+    display:flex;
+    flex-direction:column;
+}
+
+.chat-header{
+    padding:18px 22px;
+    border-bottom:1px solid var(--border);
+}
+
+.chat-messages{
+    flex:1;
+    padding:25px;
+    overflow:auto;
+    min-height:360px;
+    max-height:450px;
+}
+
+.message{
+    display:flex;
+    margin-bottom:18px;
+}
+
+.message.user{
+    justify-content:flex-end;
+}
+
+.message-box{
+    max-width:75%;
+    padding:13px 16px;
+    border-radius:15px;
+    background:#151e34;
+    color:#dce4f5;
+    font-size:14px;
+}
+
+.user .message-box{
+    background:linear-gradient(135deg,var(--blue),#705eff);
+    color:white;
+}
+
+.chat-input{
+    display:flex;
+    gap:10px;
+    padding:18px;
+    border-top:1px solid var(--border);
+}
+
+.chat-input input{
+    flex:1;
+    padding:13px 16px;
+    border-radius:11px;
+    border:1px solid var(--border);
+    outline:none;
+    background:#080f20;
+    color:white;
+}
+
+.send-btn{
+    width:48px;
+    border:0;
+    border-radius:11px;
+    color:white;
+    background:var(--blue);
+}
+
+/* ================= CODE LAB ================= */
+
+.code-lab{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.editor,
+.output{
+    border:1px solid var(--border);
+    border-radius:16px;
+    overflow:hidden;
+    background:#080e1c;
+}
+
+.editor-header,
+.output-header{
+    padding:14px 18px;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.language{
+    color:var(--cyan);
+    font-size:13px;
+}
+
+textarea.code-input{
+    width:100%;
+    min-height:380px;
+    resize:none;
+    border:0;
+    outline:0;
+    padding:22px;
+    background:#070c18;
+    color:#dce7ff;
+    font-family:"Courier New",monospace;
+    font-size:14px;
+    line-height:1.7;
+}
+
+.run-btn{
+    padding:8px 15px;
+    border:0;
+    border-radius:8px;
+    background:var(--green);
+    color:#06130d;
+    font-weight:700;
+}
+
+.output-content{
+    padding:22px;
+    min-height:380px;
+    font-family:"Courier New",monospace;
+    color:#a9b9d5;
+}
+
+/* ================= CHALLENGES ================= */
+
+.challenge-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.challenge{
+    padding:24px;
+    border:1px solid var(--border);
+    background:var(--panel);
+    border-radius:17px;
+}
+
+.level{
+    display:inline-block;
+    font-size:11px;
+    padding:5px 9px;
+    border-radius:20px;
+    background:rgba(50,213,131,.1);
+    color:var(--green);
+    margin-bottom:15px;
+}
+
+.challenge h3{
+    margin-bottom:8px;
+}
+
+.challenge p{
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:18px;
+}
+
+.challenge button{
+    padding:9px 15px;
+    border-radius:9px;
+    border:1px solid var(--border);
+    background:transparent;
+    color:white;
+}
+
+/* ================= DASHBOARD ================= */
+
+.dashboard{
+    max-width:1100px;
+    margin:auto;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.stat{
+    padding:22px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:15px;
+}
+
+.stat span{
+    color:var(--muted);
+    font-size:12px;
+}
+
+.stat strong{
+    display:block;
+    font-size:28px;
+    margin-top:6px;
+}
+
+.progress-card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:25px;
+}
+
+.progress-line{
+    height:10px;
+    background:#202b42;
+    border-radius:10px;
+    overflow:hidden;
+    margin-top:15px;
+}
+
+.progress-fill{
+    width:72%;
+    height:100%;
+    background:linear-gradient(90deg,var(--blue),var(--cyan));
+}
+
+/* ================= PRICING ================= */
+
+.pricing-grid{
+    max-width:1100px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.price-card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:32px;
+}
+
+.price-card.featured{
+    border-color:var(--blue);
+    box-shadow:0 20px 50px rgba(91,140,255,.12);
+}
+
+.price{
+    font-size:42px;
+    font-weight:800;
+    margin:15px 0;
+}
+
+.price small{
+    font-size:13px;
+    color:var(--muted);
+}
+
+.price-card ul{
+    list-style:none;
+    margin:25px 0;
+}
+
+.price-card li{
+    padding:8px 0;
+    color:var(--muted);
+}
+
+.price-card li::before{
+    content:"✓";
+    color:var(--green);
+    margin-right:8px;
+}
+
+/* ================= FAQ ================= */
+
+.faq{
+    max-width:850px;
+    margin:auto;
+}
+
+.faq-item{
+    border:1px solid var(--border);
+    background:var(--panel);
+    margin-bottom:12px;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.question{
+    padding:18px 20px;
+    display:flex;
+    justify-content:space-between;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.answer{
+    display:none;
+    padding:0 20px 20px;
+    color:var(--muted);
+    font-size:14px;
+}
+
+.faq-item.active .answer{
+    display:block;
+}
+
+/* ================= CTA ================= */
+
+.final-cta{
+    text-align:center;
+    padding:120px 20px;
+}
+
+.final-cta h2{
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+.final-cta p{
+    max-width:650px;
+    margin:0 auto 28px;
+    color:var(--muted);
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    padding:55px 6% 25px;
+    border-top:1px solid var(--border);
+    background:#050a15;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:40px;
+}
+
+footer h3,
+footer h4{
+    margin-bottom:14px;
+}
+
+footer p,
+footer a{
+    color:var(--muted);
+    font-size:13px;
+}
+
+footer a{
+    display:block;
+    margin-bottom:8px;
+}
+
+.copyright{
+    border-top:1px solid var(--border);
+    margin-top:40px;
+    padding-top:20px;
+    text-align:center;
+    color:#64718a;
+    font-size:12px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .menu{
+        display:block;
+    }
+
+    .hero{
+        grid-template-columns:1fr;
+        padding-top:120px;
+    }
+
+    .features-grid,
+    .challenge-grid,
+    .pricing-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .mentor{
+        grid-template-columns:1fr;
+    }
+
+    .mentor-sidebar{
+        border-right:0;
+        border-bottom:1px solid var(--border);
+    }
+
+    .code-lab{
+        grid-template-columns:1fr;
+    }
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:600px){
+
+    section{
+        padding:70px 5%;
+    }
+
+    .hero{
+        padding-left:5%;
+        padding-right:5%;
+    }
+
+    .hero h1{
+        letter-spacing:-1.5px;
+    }
+
+    .features-grid,
+    .challenge-grid,
+    .pricing-grid,
+    .stats,
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+
+    .section-heading h2{
+        font-size:34px;
+    }
+
+    .final-cta h2{
+        font-size:36px;
+    }
+
+    .code-window{
+        transform:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVIGATION ================= -->
+
+<header class="navbar">
+
+    <a href="#" class="logo">
+        <div class="logo-icon">&lt;/&gt;</div>
+        Code<span>Mentor</span> AI
+    </a>
+
+    <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#mentor">AI Mentor</a>
+        <a href="#lab">Code Lab</a>
+        <a href="#challenges">Challenges</a>
+        <a href="#pricing">Pricing</a>
+        <button class="nav-btn" onclick="scrollToSection('mentor')">
+            Start Learning
+        </button>
+    </nav>
+
+    <div class="menu">☰</div>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div>
+
+        <div class="badge">
+            ✨ AI-Powered Programming Education
+        </div>
+
+        <h1>
+            Learn to Code with
+            <span class="gradient">Your AI Mentor</span>
+        </h1>
+
+        <p>
+            CodeMentor AI is your personal programming teacher.
+            Learn any programming language, debug your code,
+            understand errors, build projects and improve your
+            coding skills with intelligent step-by-step guidance.
+        </p>
+
+        <div class="hero-buttons">
+
+            <button class="primary-btn"
+                    onclick="scrollToSection('mentor')">
+                🚀 Start Learning Free
+            </button>
+
+            <button class="secondary-btn"
+                    onclick="scrollToSection('lab')">
+                💻 Try Code Lab
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="code-window">
+
+        <div class="window-top">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="window-title">
+                ai_mentor.py
+            </div>
+        </div>
+
+        <div class="code">
+
+<span class="comment"># Your personal AI coding mentor</span><br>
+
+<span class="keyword">class</span>
+<span class="function">AIMentor</span>:<br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">def</span>
+<span class="function">help_student</span>(self, code):<br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<span class="keyword">if</span> self.detect_error(code):<br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<span class="keyword">return</span>
+<span class="string">"Let's debug this together!"</span><br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span>
+<span class="string">"Great job! Keep learning 🚀"</span><br><br>
+
+<span class="variable">mentor</span> =
+<span class="function">AIMentor</span>()<br>
+
+<span class="variable">mentor</span>.<span class="function">help_student</span>(code)
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section id="features">
+
+    <div class="section-heading">
+
+        <h2>Everything You Need to Master Coding</h2>
+
+        <p>
+            One intelligent platform for learning,
+            practicing, debugging and building real projects.
+        </p>
+
+    </div>
+
+
+    <div class="features-grid">
+
+        <div class="feature">
+            <div class="feature-icon">🤖</div>
+            <h3>AI Coding Mentor</h3>
+            <p>
+                Ask your AI mentor anything about programming.
+                Get explanations, examples, suggestions and
+                step-by-step guidance.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🐛</div>
+            <h3>Smart Debugging</h3>
+            <p>
+                Paste your code and let AI identify errors,
+                explain why they happen and teach you how
+                to fix them.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">💡</div>
+            <h3>Progressive Hints</h3>
+            <p>
+                Receive hints gradually instead of immediately
+                receiving the final answer.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">📚</div>
+            <h3>Learn Any Language</h3>
+            <p>
+                Python, Java, JavaScript, C, C++, C#, PHP,
+                Go, Rust, SQL, HTML, CSS and more.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🎯</div>
+            <h3>Personalized Learning</h3>
+            <p>
+                AI analyzes your progress and recommends
+                topics and challenges according to your level.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🚀</div>
+            <h3>Project Guidance</h3>
+            <p>
+                Build websites, applications, APIs and
+                complete projects with AI guidance.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🧠</div>
+            <h3>Concept Explanation</h3>
+            <p>
+                Understand difficult programming concepts
+                through simple explanations and examples.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">📊</div>
+            <h3>Learning Analytics</h3>
+            <p>
+                Monitor coding hours, solved problems,
+                skills and learning progress.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🏆</div>
+            <h3>Achievements</h3>
+            <p>
+                Complete challenges, maintain streaks and
+                unlock coding achievements.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= AI MENTOR ================= -->
+
+<section id="mentor" class="mentor-section">
+
+    <div class="section-heading">
+
+        <h2>Meet Your AI Coding Mentor</h2>
+
+        <p>
+            Ask questions exactly like you would ask
+            a real programming teacher.
+        </p>
+
+    </div>
+
+
+    <div class="mentor">
+
+        <aside class="mentor-sidebar">
+
+            <div class="mentor-avatar">
+                🤖
+            </div>
+
+            <h3>CodeMentor AI</h3>
+
+            <div class="online">
+                ● Online
+            </div>
+
+            <p>
+                Your 24/7 programming assistant.
+            </p>
+
+            <div class="mentor-tools">
+
+                <div class="tool">💡 Explain Code</div>
+                <div class="tool">🐛 Debug Code</div>
+                <div class="tool">📚 Teach Concept</div>
+                <div class="tool">🚀 Build Project</div>
+                <div class="tool">🎯 Give Practice</div>
+
+            </div>
+
+        </aside>
+
+
+        <main class="chat">
+
+            <div class="chat-header">
+                <strong>AI Mentor Chat</strong>
+            </div>
+
+
+            <div class="chat-messages" id="chatMessages">
+
+                <div class="message">
+
+                    <div class="message-box">
+
+                        👋 Hi! I'm your AI coding mentor.
+                        <br><br>
+
+                        Ask me anything about programming.
+                        For example:
+                        <br><br>
+
+                        • Explain Python loops<br>
+                        • Fix my Java error<br>
+                        • Teach me SQL<br>
+                        • Create a website<br>
+                        • Give me a coding challenge
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="chat-input">
+
+                <input
+                    id="mentorInput"
+                    type="text"
+                    placeholder="Ask your coding question..."
+                    onkeydown="if(event.key==='Enter') sendMessage()"
+                >
+
+                <button class="send-btn"
+                        onclick="sendMessage()">
+                    ➤
+                </button>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CODE LAB ================= -->
+
+<section id="lab">
+
+    <div class="section-heading">
+
+        <h2>Interactive Code Lab</h2>
+
+        <p>
+            Write code, test your ideas and get AI assistance.
+        </p>
+
+    </div>
+
+
+    <div class="code-lab">
+
+        <div class="editor">
+
+            <div class="editor-header">
+
+                <strong>Code Editor</strong>
+
+                <span class="language">
+                    Python
+                </span>
+
+                <button class="run-btn"
+                        onclick="runCode()">
+                    ▶ Run
+                </button>
+
+            </div>
+
+
+<textarea class="code-input" id="codeInput">def greet(name):
+    return "Hello, " + name
+
+print(greet("CodeMentor"))</textarea>
+
+        </div>
+
+
+        <div class="output">
+
+            <div class="output-header">
+
+                <strong>Output</strong>
+
+                <span>Console</span>
+
+            </div>
+
+            <div class="output-content"
+                 id="output">
+
+                Click <b>Run</b> to test your code.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CHALLENGES ================= -->
+
+<section id="challenges">
+
+    <div class="section-heading">
+
+        <h2>Practice Challenges</h2>
+
+        <p>
+            Improve your skills by solving real programming problems.
+        </p>
+
+    </div>
+
+
+    <div class="challenge-grid">
+
+        <div class="challenge">
+
+            <span class="level">BEGINNER</span>
+
+            <h3>Reverse a String</h3>
+
+            <p>
+                Write a program that reverses a given string
+                without using a built-in reverse function.
+            </p>
+
+            <button onclick="challenge('Reverse a String')">
+                Solve Challenge →
+            </button>
+
+        </div>
+
+
+        <div class="challenge">
+
+            <span class="level">BEGINNER</span>
+
+            <h3>Find Largest Number</h3>
+
+            <p>
+                Given an array of numbers, find the largest
+                value using a loop.
+            </p>
+
+            <button onclick="challenge('Find Largest Number')">
+                Solve Challenge →
+            </button>
+
+        </div>
+
+
+        <div class="challenge">
+
+            <span class="level">INTERMEDIATE</span>
+
+            <h3>Build a Calculator</h3>
+
+            <p>
+                Create a calculator that supports addition,
+                subtraction, multiplication and division.
+            </p>
+
+            <button onclick="challenge('Build a Calculator')">
+                Solve Challenge →
+            </button>
+
+        </div>
+
+
+        <div class="challenge">
+
+            <span class="level">INTERMEDIATE</span>
+
+            <h3>Palindrome Checker</h3>
+
+            <p>
+                Check whether a given word or number is
+                a palindrome.
+            </p>
+
+            <button onclick="challenge('Palindrome Checker')">
+                Solve Challenge →
+            </button>
+
+        </div>
+
+
+        <div class="challenge">
+
+            <span class="level">ADVANCED</span>
+
+            <h3>REST API</h3>
+
+            <p>
+                Design a REST API for a simple student
+                management system.
+            </p>
+
+            <button onclick="challenge('REST API')">
+                Solve Challenge →
+            </button>
+
+        </div>
+
+
+        <div class="challenge">
+
+            <span class="level">ADVANCED</span>
+
+            <h3>AI Project</h3>
+
+            <p>
+                Build a small AI-powered application
+                using an API.
+            </p>
+
+            <button onclick="challenge('AI Project')">
+                Solve Challenge →
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= DASHBOARD ================= -->
+
+<section>
+
+    <div class="section-heading">
+
+        <h2>Your Learning Progress</h2>
+
+        <p>
+            Track your coding journey.
+        </p>
+
+    </div>
+
+
+    <div class="dashboard">
+
+        <div class="stats">
+
+            <div class="stat">
+                <span>Problems Solved</span>
+                <strong>127</strong>
+            </div>
+
+            <div class="stat">
+                <span>Learning Hours</span>
+                <strong>48h</strong>
+            </div>
+
+            <div class="stat">
+                <span>Current Streak</span>
+                <strong>12 🔥</strong>
+            </div>
+
+            <div class="stat">
+                <span>Skill Level</span>
+                <strong>72%</strong>
+            </div>
+
+        </div>
+
+
+        <div class="progress-card">
+
+            <h3>Python Learning Path</h3>
+
+            <p style="color:var(--muted)">
+                Variables → Functions → OOP → APIs → Projects
+            </p>
+
+            <div class="progress-line">
+
+                <div class="progress-fill"></div>
+
+            </div>
+
+            <p style="margin-top:10px;color:var(--muted)">
+                72% completed
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PRICING ================= -->
+
+<section id="pricing">
+
+    <div class="section-heading">
+
+        <h2>Simple Pricing</h2>
+
+        <p>
+            Start free and upgrade when you need more.
+        </p>
+
+    </div>
+
+
+    <div class="pricing-grid">
+
+        <div class="price-card">
+
+            <h3>Starter</h3>
+
+            <div class="price">
+                Free
+            </div>
+
+            <small>Forever</small>
+
+            <ul>
+                <li>5 challenges per day</li>
+                <li>Basic AI guidance</li>
+                <li>3 programming languages</li>
+                <li>Progress tracking</li>
+            </ul>
+
+            <button class="primary-btn"
+                    onclick="scrollToSection('mentor')">
+                Start Free
+            </button>
+
+        </div>
+
+
+        <div class="price-card featured">
+
+            <h3>Pro</h3>
+
+            <div class="price">
+                $9.99 <small>/month</small>
+            </div>
+
+            <ul>
+                <li>Unlimited challenges</li>
+                <li>Advanced AI Mentor</li>
+                <li>All programming languages</li>
+                <li>AI debugging</li>
+                <li>Project guidance</li>
+                <li>Personalized learning</li>
+            </ul>
+
+            <button class="primary-btn"
+                    onclick="startTrial()">
+                Start Free Trial
+            </button>
+
+        </div>
+
+
+        <div class="price-card">
+
+            <h3>Team</h3>
+
+            <div class="price">
+                $99 <small>/month</small>
+            </div>
+
+            <ul>
+                <li>Up to 10 users</li>
+                <li>Everything in Pro</li>
+                <li>Teacher dashboard</li>
+                <li>Student analytics</li>
+                <li>Priority support</li>
+            </ul>
+
+            <button class="secondary-btn"
+                    onclick="alert('Team sales contact coming soon!')">
+                Contact Sales
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FAQ ================= -->
+
+<section>
+
+    <div class="section-heading">
+
+        <h2>Frequently Asked Questions</h2>
+
+        <p>
+            Everything you need to know about CodeMentor AI.
+        </p>
+
+    </div>
+
+
+    <div class="faq">
+
+        <div class="faq-item active">
+
+            <div class="question"
+                 onclick="toggleFAQ(this)">
+                <span>Do I need programming experience?</span>
+                <span>▼</span>
+            </div>
+
+            <div class="answer">
+                No. CodeMentor AI can teach complete beginners
+                and also help experienced developers.
+            </div>
+
+        </div>
+
+
+        <div class="faq-item">
+
+            <div class="question"
+                 onclick="toggleFAQ(this)">
+                <span>Which languages can I learn?</span>
+                <span>▼</span>
+            </div>
+
+            <div class="answer">
+                Python, Java, JavaScript, C, C++, C#, PHP,
+                Go, Rust, SQL, HTML, CSS, TypeScript and many
+                other languages can be supported.
+            </div>
+
+        </div>
+
+
+        <div class="faq-item">
+
+            <div class="question"
+                 onclick="toggleFAQ(this)">
+                <span>Can the AI fix my code?</span>
+                <span>▼</span>
+            </div>
+
+            <div class="answer">
+                Yes. You can provide your code and error message.
+                The AI Mentor can explain the problem and suggest
+                a corrected approach.
+            </div>
+
+        </div>
+
+
+        <div class="faq-item">
+
+            <div class="question"
+                 onclick="toggleFAQ(this)">
+                <span>Can it help me build projects?</span>
+                <span>▼</span>
+            </div>
+
+            <div class="answer">
+                Yes. The mentor can help with project planning,
+                architecture, frontend, backend, databases,
+                APIs, debugging and deployment.
+            </div>
+
+        </div>
+
+
+        <div class="faq-item">
+
+            <div class="question"
+                 onclick="toggleFAQ(this)">
+                <span>Can students use it?</span>
+                <span>▼</span>
+            </div>
+
+            <div class="answer">
+                Absolutely. It is designed for students,
+                beginners, self-taught developers and
+                programming learners.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FINAL CTA ================= -->
+
+<section class="final-cta">
+
+    <h2>
+        Ready to Become a Better Programmer?
+    </h2>
+
+    <p>
+        Learn, practice, debug and build with your personal
+        AI coding mentor available 24/7.
+    </p>
+
+    <button class="primary-btn"
+            onclick="scrollToSection('mentor')">
+        🚀 Start Learning with AI
+    </button>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div>
+
+            <div class="logo">
+                <div class="logo-icon">&lt;/&gt;</div>
+                Code<span>Mentor</span> AI
+            </div>
+
+            <p style="margin-top:15px">
+                Your personal AI mentor for learning
+                programming and building software.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h4>Product</h4>
+
+            <a href="#features">Features</a>
+            <a href="#mentor">AI Mentor</a>
+            <a href="#lab">Code Lab</a>
+            <a href="#pricing">Pricing</a>
+
+        </div>
+
+
+        <div>
+
+            <h4>Learning</h4>
+
+            <a href="#challenges">Challenges</a>
+            <a href="#mentor">AI Tutor</a>
+            <a href="#lab">Practice</a>
+
+        </div>
+
+
+        <div>
+
+            <h4>Company</h4>
+
+            <a href="#">About</a>
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Contact</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 CodeMentor AI. All rights reserved.
+
+    </div>
+
+</footer>
+
+
+<script>
+
+/* ================= GENERAL ================= */
+
+function scrollToSection(id){
+
+    const element = document.getElementById(id);
+
+    if(element){
+
+        element.scrollIntoView({
+            behavior:"smooth"
+        });
+
+    }
+
+}
+
+
+/* ================= AI MENTOR ================= */
+
+function sendMessage(){
+
+    const input =
+        document.getElementById("mentorInput");
+
+    const messages =
+        document.getElementById("chatMessages");
+
+    const text = input.value.trim();
+
+    if(!text) return;
+
+
+    // User message
+
+    const userMessage =
+        document.createElement("div");
+
+    userMessage.className =
+        "message user";
+
+    userMessage.innerHTML =
+        `<div class="message-box">${escapeHTML(text)}</div>`;
+
+    messages.appendChild(userMessage);
+
+    input.value = "";
+
+
+    // AI typing
+
+    const typing =
+        document.createElement("div");
+
+    typing.className = "message";
+
+    typing.innerHTML =
+        `<div class="message-box">
+            🤔 Thinking...
+        </div>`;
+
+    messages.appendChild(typing);
+
+    messages.scrollTop = messages.scrollHeight;
+
+
+    setTimeout(() => {
+
+        typing.remove();
+
+        const reply =
+            generateMentorResponse(text);
+
+        const aiMessage =
+            document.createElement("div");
+
+        aiMessage.className =
+            "message";
+
+        aiMessage.innerHTML =
+            `<div class="message-box">
+                ${reply}
+            </div>`;
+
+        messages.appendChild(aiMessage);
+
+        messages.scrollTop =
+            messages.scrollHeight;
+
+    },800);
+
+}
+
+
+/* ================= DEMO AI RESPONSE ================= */
+
+function generateMentorResponse(question){
+
+    const q =
+        question.toLowerCase();
+
+
+    if(q.includes("python")){
+
+        return `
+        🐍 <b>Python Mentor:</b><br><br>
+
+        Python is a beginner-friendly programming
+        language used for web development, AI,
+        automation, data science and many other areas.
+
+        <br><br>
+
+        Try learning in this order:
+
+        <br><br>
+
+        1. Variables<br>
+        2. Conditions<br>
+        3. Loops<br>
+        4. Functions<br>
+        5. Lists & Dictionaries<br>
+        6. OOP<br>
+        7. APIs<br>
+        8. Projects
+
+        <br><br>
+
+        If you give me your Python code,
+        I can explain it line by line.
+        `;
+
+    }
+
+
+    if(q.includes("error") ||
+       q.includes("bug") ||
+       q.includes("debug")){
+
+        return `
+        🐛 <b>Debugging Mode:</b><br><br>
+
+        Send me:
+
+        <br><br>
+
+        <code>Your code</code><br>
+        <code>The error message</code><br>
+        <code>What you expected to happen</code>
+
+        <br><br>
+
+        I'll help you identify the cause,
+        explain the error and show you how
+        to fix it.
+        `;
+
+    }
+
+
+    if(q.includes("html") ||
+       q.includes("website")){
+
+        return `
+        🌐 <b>Web Development Mentor:</b><br><br>
+
+        I can help you build websites using:
+
+        <br><br>
+
+        HTML → Structure<br>
+        CSS → Design<br>
+        JavaScript → Functionality<br>
+        APIs → Data<br>
+        Backend → Server logic<br>
+        Database → Storage
+
+        <br><br>
+
+        Tell me what website you want to build
+        and I can guide you step by step.
+        `;
+
+    }
+
+
+    if(q.includes("java")){
+
+        return `
+        ☕ <b>Java Mentor:</b><br><br>
+
+        A good Java learning path is:
+
+        <br><br>
+
+        Syntax → OOP → Collections →
+        Exceptions → JDBC → Spring Boot →
+        REST APIs → Projects.
+
+        <br><br>
+
+        Send your Java code if you want
+        me to explain or debug it.
+        `;
+
+    }
+
+
+    if(q.includes("project")){
+
+        return `
+        🚀 <b>Project Mentor:</b><br><br>
+
+        I can help you create a complete project
+        from idea to deployment.
+
+        <br><br>
+
+        We can work through:
+
+        <br>
+
+        1. Project idea<br>
+        2. Requirements<br>
+        3. UI/UX<br>
+        4. Database<br>
+        5. Frontend<br>
+        6. Backend<br>
+        7. AI integration<br>
+        8. Testing<br>
+        9. Deployment
+
+        <br><br>
+
+        Tell me your project idea.
+        `;
+
+    }
+
+
+    return `
+        🤖 <b>AI Mentor:</b><br><br>
+
+        Great question!
+
+        <br><br>
+
+        I can help you with programming concepts,
+        debugging, algorithms, databases, web
+        development, AI/ML, APIs, projects and
+        many other coding topics.
+
+        <br><br>
+
+        Try asking:
+
+        <br>
+
+        <b>"Explain arrays"</b><br>
+        <b>"Fix this Python error"</b><br>
+        <b>"Teach me Java"</b><br>
+        <b>"Create a portfolio website"</b>
+    `;
+
+}
+
+
+/* ================= CODE LAB ================= */
+
+function runCode(){
+
+    const code =
+        document.getElementById("codeInput").value;
+
+    const output =
+        document.getElementById("output");
+
+
+    if(!code.trim()){
+
+        output.innerHTML =
+            "⚠️ Please enter some code.";
+
+        return;
+
+    }
+
+
+    // Demo output
+
+    if(code.includes("print")){
+
+        const matches =
+            [...code.matchAll(/print\s*\(\s*["'](.*?)["']\s*\)/g)];
+
+        if(matches.length){
+
+            output.innerHTML =
+                matches
+                .map(x => escapeHTML(x[1]))
+                .join("<br>");
+
+        }else{
+
+            output.innerHTML =
+                "▶ Code received.<br><br>" +
+                "For real Python execution, connect this editor " +
+                "to a secure backend sandbox.";
+
+        }
+
+    }else{
+
+        output.innerHTML =
+            "✓ Code loaded successfully.<br><br>" +
+            "Connect a secure execution backend to run it.";
+
+    }
+
+}
+
+
+/* ================= CHALLENGE ================= */
+
+function challenge(name){
+
+    scrollToSection("mentor");
+
+    setTimeout(() => {
+
+        const input =
+            document.getElementById("mentorInput");
+
+        input.value =
+            `Help me solve the "${name}" coding challenge`;
+
+        input.focus();
+
+    },500);
+
+}
+
+
+/* ================= FAQ ================= */
+
+function toggleFAQ(question){
+
+    const item =
+        question.parentElement;
+
+    const all =
+        document.querySelectorAll(".faq-item");
+
+
+    all.forEach(x => {
+
+        if(x !== item){
+
+            x.classList.remove("active");
+
+        }
+
+    });
+
+
+    item.classList.toggle("active");
+
+}
+
+
+/* ================= TRIAL ================= */
+
+function startTrial(){
+
+    alert(
+        "🎉 Your free trial is ready!\n\n" +
+        "Connect your authentication/backend system " +
+        "to activate real user accounts."
+    );
+
+}
+
+
+/* ================= SECURITY ================= */
+
+function escapeHTML(text){
+
+    return text
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+
+}
+
+
+/* ================= PAGE READY ================= */
+
+console.log(
+    "🚀 CodeMentor AI loaded successfully!"
+);
+
+console.log(
+    "AI Mentor interface ready."
+);
+
+</script>
+
+</body>
+</html>
